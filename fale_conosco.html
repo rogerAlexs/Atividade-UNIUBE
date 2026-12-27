@@ -1,52 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="styles_fale.css">
-  <title>Equipamentos Médicos RA-1177720 Roger Alexsander Fonseca Silva</title>
+  <title>Fale conosco — Equipamentos Médicos | RA-1177720 Roger Alexsander Fonseca Silva</title>
 </head>
 <body>
-  <div class="moldura">
-    <div class="h1">
-      <a href="https://uniube.br/" target="_blank">
-        <img src="Imagens\logo_uniube.png" alt="logo uniube" class="logo">
+  <main class="moldura">
+    <header class="h1">
+      <a href="https://uniube.br/" target="_blank" rel="noopener noreferrer">
+        <img src="Imagens/logo_uniube.png" alt="Logo da Uniube" class="logo">
       </a>
-      <h1>Fale Conosco</h1>
-    </div>
-    <div class="formulario">
-      <form>
-        <div class="formulario">
-          <input type="text" name="username" placeholder="Seu nome" maxlength="20">               <!--Campo de texto-->
-        </div>
-    
-        <div class="formulario">
-          <input type="text" name="email" placeholder="Seu email" maxlength="30">
-        </div>
-        <div class="checkbox">                                                                   <!--Caixa de seleção-->                                
-          <input type="checkbox" id="receberNoticias">
-          <label for="newsletterCheckbox">Receber notícias via email?</label>
-        </div>
-        <div class="form-field">
-          <label>Mensagem:</label>
-          <textarea rows="4" required placeholder="Digite sua mensagem aqui"></textarea>         <!--Textarea-->
-        </div>
-        <div class="botaoRadio">                                                                 <!--Radio button-->                                 
-          <p>Como você classifica este site?</p>
-          <input type="radio" name="classificacao" id="bom">
-          <label for="bom">Bom</label> <br>
-          <input type="radio" name="classificacao" id="regular"> 
-          <label for="regular">Regular</label> <br>
-          <input type="radio" name="classificacao" id="ruim"> 
-          <label for="ruim">Ruim</label> <br>
-          <input type="radio" name="classificacao" id="pessimo">
-          <label for="pessimo">Péssimo</label> <br>
+      <h1>Fale conosco</h1>
+    </header>
+    <form class="formulario" aria-describedby="aviso-formulario">
+      <p id="aviso-formulario">Formulário demonstrativo do projeto acadêmico. As mensagens não são enviadas.</p>
+      <div class="form-field">
+        <label for="nome">Seu nome</label>
+        <input type="text" id="nome" name="username" autocomplete="name" required>
       </div>
-  
-        <button class="botaoEnviar">Enviar</button>                    <!--Botão para envio-->
-      </form>
-    </div>
-  </div>  
-  <a href="index.html" class="botaoInicio">Inicio</a>
+      <div class="form-field">
+        <label for="email">Seu e-mail</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <label class="opcao checkbox" for="receberNoticias">
+        <input type="checkbox" id="receberNoticias" name="receberNoticias" value="sim">
+        Receber notícias via e-mail?
+      </label>
+      <div class="form-field">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Digite sua mensagem aqui"></textarea>
+      </div>
+      <fieldset>
+        <legend>Como você classifica este site?</legend>
+        <label class="opcao" for="bom"><input type="radio" name="classificacao" id="bom" value="bom"> Bom</label>
+        <label class="opcao" for="regular"><input type="radio" name="classificacao" id="regular" value="regular"> Regular</label>
+        <label class="opcao" for="ruim"><input type="radio" name="classificacao" id="ruim" value="ruim"> Ruim</label>
+        <label class="opcao" for="pessimo"><input type="radio" name="classificacao" id="pessimo" value="pessimo"> Péssimo</label>
+      </fieldset>
+      <button type="submit" class="botaoEnviar">Enviar (demonstração)</button>
+      <p id="status-formulario" role="status"></p>
+    </form>
+    <nav class="acoes" aria-label="Navegação">
+      <a href="index.html" class="botaoInicio">Início</a>
+    </nav>
+    <script>
+      document.querySelector('form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        document.getElementById('status-formulario').textContent = 'Demonstração concluída. Nenhuma mensagem foi enviada.';
+      });
+    </script>
+  </main>
 </body>
 </html>

@@ -1,0 +1,142 @@
+/* Estilos compartilhados e adaptáveis à largura da tela. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    padding: clamp(12px, 3vw, 32px);
+    color: #d6dadb;
+    background: #444654;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(1rem, .95rem + .25vw, 1.25rem);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.moldura {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(16px, 4vw, 48px);
+    border: 5px solid #d6dadb;
+    border-radius: 20px;
+}
+
+.h1 {
+    text-align: center;
+}
+
+h1 {
+    margin: 20px 0;
+    font-size: clamp(1.6rem, 1.1rem + 2vw, 3rem);
+    line-height: 1.2;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.logo {
+    width: 150px;
+    margin: 0 auto;
+}
+
+.paragrafo, .paragrafo1, .topicos, .tabela {
+    width: 100%;
+    max-width: 75ch;
+    margin: 24px auto;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(16px, 3vw, 40px);
+    margin: 32px auto;
+    max-width: 900px;
+}
+
+.galeria img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+}
+
+a {
+    color: #d6e7fa;
+    text-underline-offset: 3px;
+}
+
+li + li {
+    margin-top: 12px;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.button-link, .botaoInicio, .botaoLinks, .botaoEnviar {
+    display: inline-block;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 5px;
+    background: #2464a8;
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid #ffdc73;
+    outline-offset: 4px;
+}
+
+.button-link:hover, .botaoInicio:hover, .botaoLinks:hover, .botaoEnviar:hover {
+    background: #1c5088;
+}
+
+table {
+    width: 100%;
+    border-spacing: 0 8px;
+}
+
+td {
+    padding: 12px;
+    border: 3px solid #ccc;
+    border-radius: 10px;
+    text-align: center;
+}
+
+td a {
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .acoes > a {
+        width: 100%;
+    }
+
+    ul, ol {
+        padding-left: 24px;
+    }
+}
